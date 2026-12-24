@@ -198,7 +198,7 @@ class TextProcessor {
       let matches;
       while ((matches = argPattern.exec(argsString)) !== null) {
         const [fullMatch, key, singleQuoted, doubleQuoted, unquoted] = matches;
-        let value = singleQuoted || doubleQuoted || unquoted;
+        const value = singleQuoted ?? doubleQuoted ?? unquoted;
 
         // 新しい形式（ダブルクォートで囲む）
         const newArg = `${key}="${value}"`;
